@@ -1,3 +1,3 @@
 - [[Silver Screen]]
 - Meeting Minutes:
-    * [[02/11/2016]]
+    * [[Meeting Minutes 02 11 2016]]
