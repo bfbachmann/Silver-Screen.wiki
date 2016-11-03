@@ -56,3 +56,7 @@ Through experimentation, I've seen that the lexicon is definitely lacking some p
 The algorithm features a set of arbitrary constants that modify the sentiment score (i.e. the punctuation mark increases, the caps lock increase, etc.). We should look into whether there is an empirical way to obtain score modifiers with at least a strong basis than gut feeling.
 
 In a similar vein, the POSITIVE_DICT list of degree adverbs can both be expanded and possibly made more accurate as well. As of right now, they all just give an arbitrary value of increase or decrease based on context.
+
+###AUTO CORRECT###
+
+A lot of people on twitter have a, um, liberal attitude towards spelling, shall we say. There are some Python packages that can autocorrect words, thus resulting in correct sentiment analysis.
