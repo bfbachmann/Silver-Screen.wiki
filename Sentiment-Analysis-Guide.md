@@ -1,9 +1,9 @@
-###Abstract###
+#Abstract#
 The analyzer.py file represents two separate classes which must be used in tandem, along with the lexicon text file, in order to provide a sentiment rating for a given text. The SentimentScorer is the more complicated class, representing a dictionary of scores for the text at its essence. The SentimentAnalyzer, on the other hand, is simpler, representing the tweet as a stripped down set of important words and symbols that the scorer can then work its magic upon.
 
 In addition to these classes, we have 4 methods which, following proper abstraction, sit outside of the classes upon which they work. They are a set of score modifiers, most of which utilize the various constants which are declared at the beginning of the file. The crux of the sentiment analysis is the polarity_scores method within the SentimentScorer class - this is the method which enacts the various methods and the SentimentAnalyzer class to produce the desired outcome; a dictionary of four separate scores (positivity, negativity, neutrality, sentiment).
 
-###Algorithm Constants###
+##Algorithm Constants##
 SCORE_INCREASE & SCORE_DECREASE represent arbitrary score modifiers based on the use of preceding adverbs contained within the POSITIVE_DICT. They should be considered experimental, and likely to be improved and altered in the future.
 
 CAPS_INCREASE is the valence scored modifier used when the tweet contains capitalized words, which are, in most cases, done for emphasis.
@@ -31,27 +31,27 @@ CAPS_INCREASE is the valence scored modifier used when the tweet contains capita
 
 'capitalized' This checks to see whether a (or some) word(s) are capitalized. If none are capitalized or all, then it does nothing, otherwise, it amplifies the sentiment score of the given capitalized word (we assume that a person capitalizes for emphasis).
 
-###Classes###
+##Classes##
 WORK IN PROGRESS
 ##SentimentScorer##
 
 ##SentimentAnalyzer##
 
-###Potential Improvements###
+#Potential Improvements#
 
-#IDIOMS#
+###IDIOMS###
 
 There's an opportunity to assemble a list of idioms and assign sentiment scores to them and have the algorithm check for them in the sentiment_polarity section.
 
-#EMOJIS#
+###EMOJIS###
 
 Need to look into how emojis are rendered when they are made into a dictionary object, because then we can add sentiment scores for them in the lexicon.
 
-#LEXICON#
+###LEXICON###
 
 Through experimentation, I've seen that the lexicon is definitely lacking some pretty basic words (artful for example). We should look into how we can expand it responsibly, keeping the integrity of its scores intact, while also enabling the algorithm to widen the scope of its scoring.
 
-#SCORE MODIFIERS#
+###SCORE MODIFIERS###
 
 The algorithm features a set of arbitrary constants that modify the sentiment score (i.e. the punctuation mark increases, the caps lock increase, etc.). We should look into whether there is an empirical way to obtain score modifiers with at least a strong basis than gut feeling.
 
