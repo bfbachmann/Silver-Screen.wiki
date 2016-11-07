@@ -1,12 +1,12 @@
 #Abstract#
-The analyzer.py file represents two separate classes which must be used in tandem, along with the lexicon text file, in order to provide a sentiment rating for a given text. The SentimentScorer is the more complicated class, representing a dictionary of scores for the text at its essence. The SentimentAnalyzer, on the other hand, is simpler, representing the tweet as a stripped down set of important words and symbols that the scorer can then work its magic upon.
+The analyzer.py file contains a class which, when used with a lexicon text file, provides a sentiment rating for a given text. At its essence, the TweetSentiment is a set of methods which perform a series of processing operations on the inputted string, then perform some statistical analysis of the raw sentiment scores.
 
-In addition to these classes, we have 4 methods which, following proper abstraction, sit outside of the classes upon which they work. They are a set of score modifiers, most of which utilize the various constants which are declared at the beginning of the file. The crux of the sentiment analysis is the polarity_scores method within the SentimentScorer class - this is the method which enacts the various methods and the SentimentAnalyzer class to produce the desired outcome; a dictionary of four separate scores (positivity, negativity, neutrality, sentiment).
+The crux of the sentiment analysis is the polarity_scores method - this is the method which enacts the various methods of the TweetSentiment class in order to produce the desired outcome; a dictionary of four separate scores (positivity, negativity, neutrality, sentiment).
 
 ##Algorithm Constants##
-SCORE_INCREASE & SCORE_DECREASE represent arbitrary score modifiers based on the use of preceding adverbs contained within the POSITIVE_DICT. They should be considered experimental, and likely to be improved and altered in the future.
+`SCORE_INCREASE & SCORE_DECREASE` represent arbitrary score modifiers based on the use of preceding adverbs contained within the POSITIVE_DICT. They should be considered experimental, and likely to be improved and altered in the future.
 
-CAPS_INCREASE is the valence scored modifier used when the tweet contains capitalized words, which are, in most cases, done for emphasis.
+`CAPS_INCREASE` is the valence scored modifier used when the tweet contains capitalized words, which are, in most cases, done for emphasis.
 
 `EXCLAMATION_INCREASE & QUESTION_INCREASE` are also arbitrary score modifiers based on the usage of either punctuation mark. These should also be considered experimental, and likely to be changed in the future.
 
@@ -16,26 +16,17 @@ CAPS_INCREASE is the valence scored modifier used when the tweet contains capita
 
 `PUNCTUATION_LIST` is a list of commonly-used punctuation marks (we can probably add some more common ones)  
 
-`NEGATION_DICTIONARY` is a list of negative words which will invert the sentiment score of the clause which follows them. If there are any contractions, both the form with and without apostrophe are included (because, you know, people sometimes neglect them consciously or not on Twitter).
+`NEGATION_LIST` is a list of negative words which will invert the sentiment score of the clause which follows them. If there are any contractions, both the form with and without apostrophe are included (because, you know, people sometimes neglect them consciously or not on Twitter).
 
 `DEGREE_DICTIONARY` is a dictionary of English degree adverbs (courtesy of http://en.wiktionary.org/wiki/Category:English_degree_adverbs) which modify the sentiment scores of the words which follow them. The dictionary uses the words themselves as keys, and the values are either a positive or negative score modifier.
 
 ###Algorithm Methods###
 `demo` This is just a little demo function to test out different tweets. If you want to try it out, call it in your function (or in main function of this file) and feed it a string, and it'll print off the various scores.
 
-`normalize` This normalizes the valence scores of the text to be between -1 and 1, using a standard normalizing formula. The alpha is approximate max expected value (I think I did it right...).
-
-`negate` This function determines whether the inputted text contains any words held within the `NEGATION_DICTIONARY`, or if the verb ends with "n't", or if the word "least" precedes a positive word. If any of these are found, then a boolean is returned which will determine whether the sentiment valence score will be inverted or not.
-
-'alter_valence' This function checks whether the words which precede a given sentimentally valuable word will modify its meaning positively, negatively, not at all, or negate it entirely.
-
-'capitalized' This checks to see whether a (or some) word(s) are capitalized. If none are capitalized or all, then it does nothing, otherwise, it amplifies the sentiment score of the given capitalized word (we assume that a person capitalizes for emphasis).
-
 ##Classes##
-WORK IN PROGRESS
-##SentimentScorer##
+##TweetSentiment##
 
-##SentimentAnalyzer##
+
 
 #Potential Improvements#
 
