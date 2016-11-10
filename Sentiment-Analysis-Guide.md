@@ -25,8 +25,53 @@ The crux of the sentiment analysis is the polarity_scores method - this is the m
 
 ##Classes##
 ##TweetSentiment##
+`Lexicon File`: NLTK loaded version of the `lexicon_done.txt` file.
 
+`Lexicon`: A dictionary whose keys are all of the words in the `lexicon_done.txt` file and values are their polarity scores.
 
+`Text`: A string of text which represents the content of a given tweet.
+
+`Words and Symbols`: The list of potentially significant words contained in the tweet.
+
+`Is All Caps`: A boolean that represents whether the entire message is written in capitals.
+
+##Functions##
+
+`convert_to_dictionary`: This function goes through the `lexicon_done.txt` file line by line and creates a dictionary object whose keys are the words, and values are their particular sentiment scores.
+
+`polarity_scores`: This is the most important function, 
+
+`sentiment_polarity`: 
+
+`capitalized`:
+
+`_contains_least`:
+
+`_contains_never`:
+
+`_contains_but`:
+
+`negate`:
+
+`alter_valence`:
+
+`_punctuation_boost`:
+
+`_exclamation_boost`:
+
+`_question_boost`:
+
+`_organize_scores`:
+
+`score_valence`:
+
+`normalize`:
+
+`_word_punctuation_dictionary`:
+
+`_word_and_symbols`:
+
+`included_score`: `TODO`!!
 
 #Potential Improvements#
 
@@ -51,3 +96,7 @@ In a similar vein, the POSITIVE_DICT list of degree adverbs can both be expanded
 ###AUTO CORRECT###
 
 A lot of people on twitter have a, um, liberal attitude towards spelling, shall we say. There are some Python packages that can autocorrect words, thus resulting in correct sentiment analysis.
+
+###USER SCORES INCLUDED IN TWEET###
+
+People will often say "great movie, 8/10", and we'd like to accommodate for that. We will likely put in a function that checks for that and weights that heavily in the sentiment.
