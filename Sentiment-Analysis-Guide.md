@@ -37,41 +37,41 @@ The crux of the sentiment analysis is the polarity_scores method - this is the m
 
 ##Functions##
 
-`convert_to_dictionary`: This function goes through the `lexicon_done.txt` file line by line and creates a dictionary object whose keys are the words, and values are their particular sentiment scores.
+`polarity_scores`: This is the most important function, taking the sentiment scores of each word and then using an algorithm to convert that into a singular score. 
 
-`polarity_scores`: This is the most important function, 
+`sentiment_polarity`: Applies a variety of modifications to the raw sentiment scores taken from the lexicon file assigned to the words of the tweet, based on specific context.
 
-`sentiment_polarity`: 
+`capitalized`: Checks to see if a word is capitalized, and, if so, whether the entire tweet is capitalized. If so then the word's sentiment score is amplified, reflecting the purpose behind the capitalization.
 
-`capitalized`:
+`_contains_least`: Alters the sentiment score if the tweet contains the word "least" which can alter the meaning of words that follow it.
 
-`_contains_least`:
+`_contains_never`: Similar to the previous function, this adjusts the score of a word based on the existence of the word "never" preceding it, as that can change the context of the usage of the word.
 
-`_contains_never`:
+`_contains_but`: Again, this is a word that can alter the direct meaning of the words that follow or precede it. This function detects the existence of the word and then inverts the score polarity if it is appropriate.
 
-`_contains_but`:
+`negate`: Checks to see if the tweet contains negative verbs before a sentiment, and inverts the score if so.
 
-`negate`:
+`alter_valence`: Checks to see if the words that precede a particular word are English degree modifiers, and then alters the raw sentiment score of what follows.
 
-`alter_valence`:
+`_punctuation_boost`: Calls the exclamation boost and question boost functions if either punctuation mark is contained in the tweet.
 
-`_punctuation_boost`:
+`_exclamation_boost`: Counts how many exclamation points exist in the tweet and alters the score accordingly.
 
-`_exclamation_boost`:
+`_question_boost`: Counts how many question marks exist in the tweet and alters the score accordingly.
 
-`_question_boost`:
+`_organize_scores`: This function goes through the list of sentiment scores and assigns them to signless positive and negative scores, as well as a count of the number of neutral words.
 
-`_organize_scores`:
+`score_valence`: This function takes the finalized scores normalizes them and then combines them into a single score, which represents the finalized sentiment score.
 
-`score_valence`:
+`normalize`: This normalizes the raw score to be a number between -1 and 1.
 
-`normalize`:
+`_word_punctuation_dictionary`: This creates a dictionary object out of the entire tweet where each key value is a word, and the value is that same word stripped of punctuation.
 
-`_word_punctuation_dictionary`:
+`_word_and_symbols`: Removes the preceding and following punctuation in a word and composes a list out of the whole set of words used in the tweet.
 
-`_word_and_symbols`:
+`included_score`: `TODO`!! will observe if a tweet has a score verbalized by the person and will take it into account for the sentiment score.
 
-`included_score`: `TODO`!!
+`_contains_idiom`: This detects whether a sequence of words in the tweet represent an idiom of up to 3 words long, and then affects the score accordingly.
 
 #Potential Improvements#
 
