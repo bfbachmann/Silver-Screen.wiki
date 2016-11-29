@@ -83,10 +83,6 @@ There's an opportunity to assemble a list of idioms and assign sentiment scores 
 
 Need to look into how emojis are rendered when they are made into a dictionary object, because then we can add sentiment scores for them in the lexicon.
 
-###LEXICON###
-
-Through experimentation, I've seen that the lexicon is definitely lacking some pretty basic words (artful for example). We should look into how we can expand it responsibly, keeping the integrity of its scores intact, while also enabling the algorithm to widen the scope of its scoring.
-
 ###SCORE MODIFIERS###
 
 The algorithm features a set of arbitrary constants that modify the sentiment score (i.e. the punctuation mark increases, the caps lock increase, etc.). We should look into whether there is an empirical way to obtain score modifiers with at least a strong basis than gut feeling.
